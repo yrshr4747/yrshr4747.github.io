@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yashraj Singh — ML Engineer & Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;--border:#2a2a3a;
+  --text:#e8e8f0;--muted:#6868a0;
+  --c1:#ff6b6b;--c2:#ffd93d;--c3:#6bcb77;--c4:#4d96ff;--c5:#c77dff;--c6:#ff9a3c;
+  --mono:'Space Mono',monospace;--display:'Syne',sans-serif;--body:'DM Sans',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;}
+
+/* Cursor */
+#cur{width:10px;height:10px;background:var(--c2);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .15s,height .15s;}
+#cur-ring{width:32px;height:32px;border:1px solid rgba(255,217,61,.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
+
+/* Noise overlay */
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.3;}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,15,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:var(--mono);font-size:.85rem;color:var(--c2);letter-spacing:.06em;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{font-family:var(--mono);font-size:.7rem;color:var(--muted);text-decoration:none;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--c2);transition:width .3s;}
+.nav-links a:hover{color:var(--c2);}
+.nav-links a:hover::after{width:100%;}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 48px 80px;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(77,150,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(77,150,255,.025) 1px,transparent 1px);background-size:64px 64px;}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.13;animation:flt 10s ease-in-out infinite;}
+.o1{width:500px;height:500px;background:var(--c4);top:-150px;right:5%;animation-delay:0s;}
+.o2{width:350px;height:350px;background:var(--c5);bottom:5%;left:3%;animation-delay:3s;}
+.o3{width:250px;height:250px;background:var(--c1);top:50%;right:25%;animation-delay:6s;}
+.o4{width:180px;height:180px;background:var(--c3);top:20%;left:20%;animation-delay:1.5s;}
+@keyframes flt{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-40px) scale(1.08);}}
+
+.hero-content{position:relative;z-index:2;max-width:860px;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(107,203,119,.08);border:1px solid rgba(107,203,119,.25);border-radius:100px;padding:6px 16px;font-family:var(--mono);font-size:.7rem;color:var(--c3);margin-bottom:32px;animation:fadeUp .8s ease both;}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--c3);border-radius:50%;animation:blink 2s ease infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.hero-name{font-family:var(--display);font-size:clamp(3.5rem,8vw,7.5rem);font-weight:800;line-height:.92;letter-spacing:-.03em;margin-bottom:22px;animation:fadeUp .8s .1s ease both;}
+.hero-name .l1{color:var(--text);}
+.hero-name .l2{background:linear-gradient(135deg,var(--c2) 0%,var(--c6) 40%,var(--c1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-family:var(--mono);font-size:.82rem;color:var(--c4);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;animation:fadeUp .8s .15s ease both;}
+.hero-desc{font-size:1.08rem;color:var(--muted);line-height:1.75;max-width:540px;margin-bottom:40px;animation:fadeUp .8s .2s ease both;}
+.hero-desc strong{color:var(--text);font-weight:500;}
+.hero-stats{display:flex;gap:0;margin-bottom:40px;animation:fadeUp .8s .25s ease both;border:1px solid var(--border);border-radius:12px;overflow:hidden;width:fit-content;}
+.hs{padding:18px 28px;text-align:center;border-right:1px solid var(--border);}
+.hs:last-child{border-right:none;}
+.hs-num{font-family:var(--mono);font-size:1.5rem;font-weight:700;display:block;line-height:1;}
+.hs-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px;display:block;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .3s ease both;}
+.btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--c2);color:#0a0a0f;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:13px 26px;border-radius:6px;text-decoration:none;letter-spacing:.05em;transition:transform .2s,box-shadow .2s;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(255,217,61,.35);}
+.btn-g{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);font-family:var(--mono);font-size:.78rem;padding:12px 26px;border-radius:6px;border:1px solid var(--border);text-decoration:none;letter-spacing:.05em;transition:all .2s;}
+.btn-g:hover{border-color:var(--c4);color:var(--c4);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Sections */
+section{padding:100px 48px;position:relative;z-index:2;}
+.sec-label{font-family:var(--mono);font-size:.7rem;color:var(--c2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.sec-label::before{content:'//';color:var(--muted);}
+.sec-title{font-family:var(--display);font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:14px;line-height:1.1;}
+.sec-desc{font-size:.975rem;color:var(--muted);max-width:500px;line-height:1.7;margin-bottom:52px;}
+
+/* Cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;}
+.card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--card-accent,rgba(77,150,255,.05)),transparent);opacity:0;transition:opacity .3s;}
+.card:hover{transform:translateY(-4px);border-color:var(--card-border,var(--c4));box-shadow:0 16px 48px rgba(0,0,0,.4);}
+.card:hover::before{opacity:1;}
+.card.wide{grid-column:span 2;}
+@media(max-width:760px){.card.wide{grid-column:span 1;}}
+.card-tag{font-family:var(--mono);font-size:.65rem;color:var(--tag-color,var(--c4));letter-spacing:.1em;text-transform:uppercase;padding:3px 10px;border-radius:4px;background:var(--tag-bg,rgba(77,150,255,.08));display:inline-block;margin-bottom:12px;}
+.card h3{font-family:var(--display);font-size:1.05rem;font-weight:700;margin-bottom:10px;line-height:1.3;}
+.card p{font-size:.865rem;color:var(--muted);line-height:1.65;}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px;}
+.pill{font-family:var(--mono);font-size:.63rem;padding:3px 10px;border-radius:4px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
+
+/* CP */
+.cp-hero-box{background:linear-gradient(135deg,rgba(255,217,61,.06),rgba(255,154,60,.06));border:1px solid rgba(255,217,61,.15);border-radius:20px;padding:44px;margin-bottom:32px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;}
+@media(max-width:700px){.cp-hero-box{grid-template-columns:1fr;}}
+.cp-big{font-family:var(--mono);font-size:5rem;font-weight:700;background:linear-gradient(135deg,var(--c2),var(--c6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;text-align:center;}
+.cp-big-label{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;text-align:center;margin-top:4px;}
+.cp-platforms{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+@media(max-width:600px){.cp-platforms{grid-template-columns:1fr;}}
+.cp-plat{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;text-align:center;transition:transform .3s,border-color .3s;}
+.cp-plat:hover{transform:translateY(-3px);}
+.cp-plat-name{font-family:var(--mono);font-size:.7rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.cp-plat-stat{font-family:var(--display);font-size:2rem;font-weight:800;line-height:1;}
+.cp-plat-sub{font-size:.72rem;color:var(--muted);margin-top:4px;}
+.cp-tags{display:flex;flex-wrap:wrap;gap:8px;}
+.cp-tag{font-family:var(--mono);font-size:.68rem;padding:6px 14px;border-radius:6px;border:1px solid var(--border);color:var(--muted);transition:all .2s;cursor:default;}
+.cp-tag:hover{color:var(--c2);border-color:var(--c2);}
+
+/* Skills */
+.skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
+.skill-group{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;}
+.skill-group-title{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
+.sg-dot{display:inline-block;width:8px;height:8px;border-radius:2px;}
+.skill-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.skill-row:last-child{margin-bottom:0;}
+.skill-name{font-size:.84rem;}
+.bar-wrap{width:90px;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden;}
+.bar{height:100%;border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
+
+/* Education */
+.edu-box{background:linear-gradient(135deg,rgba(107,203,119,.06),rgba(77,150,255,.06));border:1px solid rgba(107,203,119,.15);border-radius:20px;padding:40px;display:flex;gap:44px;align-items:flex-start;}
+@media(max-width:700px){.edu-box{flex-direction:column;gap:24px;}}
+.edu-cgpa{font-family:var(--mono);font-size:3.5rem;font-weight:700;color:var(--c3);line-height:1;white-space:nowrap;}
+.edu-cgpa sub{font-size:1rem;color:var(--muted);}
+.edu-info h3{font-family:var(--display);font-size:1.35rem;font-weight:800;margin-bottom:6px;}
+.edu-inst{color:var(--c4);font-size:.85rem;font-family:var(--mono);margin-bottom:12px;}
+.edu-info p{color:var(--muted);font-size:.875rem;line-height:1.65;}
+
+/* Contact */
+#contact{text-align:center;}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:64px 48px;max-width:640px;margin:0 auto;position:relative;overflow:hidden;}
+.contact-box::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--c5);border-radius:50%;filter:blur(80px);opacity:.07;}
+.contact-box::after{content:'';position:absolute;bottom:-60px;left:-60px;width:200px;height:200px;background:var(--c4);border-radius:50%;filter:blur(80px);opacity:.07;}
+.contact-box h2{font-family:var(--display);font-size:2.2rem;font-weight:800;margin-bottom:14px;}
+.contact-box p{color:var(--muted);margin-bottom:36px;line-height:1.7;}
+.c-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
+.c-link{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:.75rem;padding:12px 20px;border-radius:8px;text-decoration:none;transition:all .2s;letter-spacing:.04em;}
+.c-link:hover{border-color:var(--hc,var(--c4));color:var(--hc,var(--c4));transform:translateY(-2px);}
+
+footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);font-family:var(--mono);font-size:.7rem;color:var(--muted);position:relative;z-index:2;}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+@media(max-width:768px){
+  nav{padding:16px 20px;}
+  .nav-links{gap:16px;}
+  section{padding:80px 20px;}
+  #hero{padding:100px 20px 60px;}
+  .hero-stats{flex-wrap:wrap;}
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">yashraj.dev</div>
+  <ul class="nav-links">
+    <li><a href="#ml">ML/AI</a></li>
+    <li><a href="#fullstack">Projects</a></li>
+    <li><a href="#cp">CP</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="orb o3"></div><div class="orb o4"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Available for Internships · IIITDM Kurnool · CSE 2027</div>
+    <h1 class="hero-name">
+      <span class="l1">Yashraj</span>
+      <span class="l2">Singh</span>
+    </h1>
+    <div class="hero-sub">ML Engineer · Full Stack Developer · Competitive Programmer</div>
+    <p class="hero-desc">
+      B.Tech CSE @ <strong>IIITDM Kurnool</strong> · Building intelligent systems at the intersection of
+      <strong>deep learning</strong>, <strong>computer vision</strong>, and <strong>scalable software</strong>.
+    </p>
+    <div class="hero-stats">
+      <div class="hs"><span class="hs-num" style="color:var(--c2)">1550</span><span class="hs-label">LeetCode</span></div>
+      <div class="hs"><span class="hs-num" style="color:var(--c3)">500+</span><span class="hs-label">Problems</span></div>
+      <div class="hs"><span class="hs-num" style="color:var(--c4)">8.22</span><span class="hs-label">CGPA</span></div>
+      <div class="hs"><span class="hs-num" style="color:var(--c5)">98%ile</span><span class="hs-label">JEE Mains</span></div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#ml" class="btn-p">↓ View My Work</a>
+      <a href="mailto:yashrajsingh4747@gmail.com" class="btn-g">✉ Email Me</a>
+      <a href="https://github.com/yrshr4747" target="_blank" class="btn-g">⌥ GitHub</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── 01 ML/AI ── -->
+<section id="ml">
+  <div class="sec-label">01 · Machine Learning & AI</div>
+  <h2 class="sec-title">Deep Learning &amp; <span style="color:var(--c4)">Computer Vision</span></h2>
+  <p class="sec-desc">Hands-on research in CNNs, semantic segmentation, transfer learning, GPU optimization, and image processing — built from scratch.</p>
+
+  <div class="card-grid">
+
+    <div class="card wide reveal" style="--card-accent:rgba(77,150,255,.07);--card-border:rgba(77,150,255,.4)">
+      <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;">
+        <div style="flex:1;min-width:220px;">
+          <span class="card-tag" style="--tag-color:var(--c4);--tag-bg:rgba(77,150,255,.1)">Featured · PyTorch + TensorFlow</span>
+          <h3 style="font-size:1.25rem;">Deep Learning Image Classification Pipeline</h3>
+          <p>Custom CNN architectures from scratch for binary (cats vs dogs) and CIFAR-10 multiclass. Transfer learning with MobileNetV2 pretrained on ImageNet achieving significant accuracy gains. Independently ported architecture between both frameworks to validate cross-framework reproducibility.</p>
+          <div class="pills"><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">Keras</span><span class="pill">MobileNetV2</span><span class="pill">CIFAR-10</span><span class="pill">Transfer Learning</span></div>
+        </div>
+        <div style="background:var(--surface2);border-radius:12px;padding:20px 24px;text-align:center;flex-shrink:0;">
+          <div style="font-family:var(--mono);font-size:2.2rem;font-weight:700;color:var(--c3)">2×</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Frameworks</div>
+          <div style="font-family:var(--mono);font-size:2.2rem;font-weight:700;color:var(--c4);margin-top:14px;">10</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Classes</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card reveal" style="--card-accent:rgba(199,125,255,.07);--card-border:rgba(199,125,255,.4)">
+      <span class="card-tag" style="--tag-color:var(--c5);--tag-bg:rgba(199,125,255,.1)">Segmentation</span>
+      <h3>Semantic Segmentation — U-Net</h3>
+      <p>Dense pixel-level classification with encoder-decoder architecture. Evaluated using mIoU and pixel accuracy. Hands-on with feature map representations directly relevant to dense prediction tasks.</p>
+      <div class="pills"><span class="pill">PyTorch</span><span class="pill">OpenCV</span><span class="pill">U-Net</span><span class="pill">mIoU</span></div>
+    </div>
+
+    <div class="card reveal" style="--card-accent:rgba(255,154,60,.07);--card-border:rgba(255,154,60,.4)">
+      <span class="card-tag" style="--tag-color:var(--c6);--tag-bg:rgba(255,154,60,.1)">Optimization</span>
+      <h3>2D Convolution from Scratch</h3>
+      <p>Pure NumPy implementation with zero library calls. Benchmarked naive vs vectorized vs separable decomposition. Separable Gaussian achieved ~<strong style="color:var(--text)">2.4× speedup</strong> — directly relevant to real-time video pipelines.</p>
+      <div class="pills"><span class="pill">NumPy</span><span class="pill">Spatial Filters</span><span class="pill">PSNR</span><span class="pill">Benchmarking</span></div>
+    </div>
+
+    <div class="card reveal" style="--card-accent:rgba(107,203,119,.07);--card-border:rgba(107,203,119,.4)">
+      <span class="card-tag" style="--tag-color:var(--c3);--tag-bg:rgba(107,203,119,.1)">Signal Processing</span>
+      <h3>Noise Modelling & Auto-Restoration</h3>
+      <p>6+ filter implementations. Rule-based classifier detects dominant noise type (Gaussian, salt, pepper, mixed) from histogram & impulse density — then autonomously selects optimal filter. Evaluated using PSNR.</p>
+      <div class="pills"><span class="pill">Python</span><span class="pill">NumPy</span><span class="pill">Scikit-image</span><span class="pill">PSNR</span></div>
+    </div>
+
+    <div class="card reveal" style="--card-accent:rgba(255,107,107,.07);--card-border:rgba(255,107,107,.4)">
+      <span class="card-tag" style="--tag-color:var(--c1);--tag-bg:rgba(255,107,107,.1)">Image Analysis</span>
+      <h3>Intensity Transforms & Histogram Analysis</h3>
+      <p>Gamma correction (γ=0.2–2.5), log transform, image negative. Colour-space-aware ops in RGB/HSV/LAB to prevent distortion. Quantitative evaluation via entropy, contrast, avg intensity.</p>
+      <div class="pills"><span class="pill">Python</span><span class="pill">OpenCV</span><span class="pill">HSV/LAB</span><span class="pill">Gamma</span></div>
+    </div>
+
+    <div class="card reveal" style="--card-accent:rgba(77,150,255,.07);--card-border:rgba(77,150,255,.3)">
+      <span class="card-tag" style="--tag-color:var(--c4);--tag-bg:rgba(77,150,255,.1)">HPC / GPU</span>
+      <h3>CUDA Parallel Optimization</h3>
+      <p>Log-depth tree reduction replacing O(n) sequential, shared memory tiled matrix multiplication. Profiled with nvprof — fixed warp divergence, uncoalesced reads, SM underutilization. Multi-node OpenMPI cluster from scratch.</p>
+      <div class="pills"><span class="pill">CUDA</span><span class="pill">C++</span><span class="pill">nvprof</span><span class="pill">OpenMP</span><span class="pill">MPI</span></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 02 FULL STACK ── -->
+<section id="fullstack" style="background:linear-gradient(180deg,var(--bg),#0d0d16);">
+  <div class="sec-label">02 · Software Projects</div>
+  <h2 class="sec-title">Full Stack <span style="color:var(--c3)">Development</span></h2>
+  <p class="sec-desc">End-to-end systems shipped from idea to production — intelligent engines, automation, and clean REST APIs.</p>
+
+  <div class="card-grid">
+
+    <div class="card reveal" style="--card-border:rgba(255,217,61,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+        <span class="card-tag" style="--tag-color:var(--c2);--tag-bg:rgba(255,217,61,.08)">2026 · Full Stack</span>
+        <span style="font-family:var(--mono);font-size:2rem;font-weight:700;color:rgba(255,217,61,.07);line-height:1;">01</span>
+      </div>
+      <h3>Dorm Management System</h3>
+      <p>Full-stack housing portal with <strong style="color:var(--text)">Gale-Shapley stable matching</strong> engine for roommate allocation, JWT auth, role-based dashboards, real-time WebSocket tracking, AES-256 encrypted grievance vault, and QR outpass system.</p>
+      <div class="pills"><span class="pill">React.js</span><span class="pill">Node.js</span><span class="pill">PostgreSQL</span><span class="pill">WebSocket</span><span class="pill">JWT</span><span class="pill">C++</span></div>
+      <div style="margin-top:18px;"><a href="https://github.com/yrshr4747" target="_blank" style="font-family:var(--mono);font-size:.7rem;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:5px 14px;border-radius:4px;transition:all .2s;" onmouseover="this.style.color='var(--c2)';this.style.borderColor='var(--c2)'" onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">GitHub →</a></div>
+    </div>
+
+    <div class="card reveal" style="--card-border:rgba(107,203,119,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+        <span class="card-tag" style="--tag-color:var(--c3);--tag-bg:rgba(107,203,119,.08)">2026 · Automation</span>
+        <span style="font-family:var(--mono);font-size:2rem;font-weight:700;color:rgba(107,203,119,.07);line-height:1;">02</span>
+      </div>
+      <h3>AI Automation System</h3>
+      <p>3 production-ready REST API endpoints automating browser interactions with <strong style="color:var(--text)">session persistence, CAPTCHA integration architecture</strong>, and human-like behaviour simulation via Playwright stealth plugin.</p>
+      <div class="pills"><span class="pill">Python</span><span class="pill">Playwright</span><span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">REST API</span></div>
+      <div style="margin-top:18px;"><a href="https://github.com/yrshr4747" target="_blank" style="font-family:var(--mono);font-size:.7rem;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:5px 14px;border-radius:4px;transition:all .2s;" onmouseover="this.style.color='var(--c3)';this.style.borderColor='var(--c3)'" onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">GitHub →</a></div>
+    </div>
+
+    <div class="card reveal" style="--card-border:rgba(77,150,255,.3)">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
+        <span class="card-tag" style="--tag-color:var(--c4);--tag-bg:rgba(77,150,255,.08)">2025 · Web</span>
+        <span style="font-family:var(--mono);font-size:2rem;font-weight:700;color:rgba(77,150,255,.07);line-height:1;">03</span>
+      </div>
+      <h3>HR Management Web App</h3>
+      <p>Production-ready HR system with CRUD, <strong style="color:var(--text)">payroll automation</strong>, role-based access control, and cloud deployment. Clean REST API architecture with Flask and SQLite.</p>
+      <div class="pills"><span class="pill">Flask</span><span class="pill">SQLite</span><span class="pill">Bootstrap</span><span class="pill">REST APIs</span></div>
+      <div style="margin-top:18px;"><a href="https://github.com/yrshr4747" target="_blank" style="font-family:var(--mono);font-size:.7rem;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:5px 14px;border-radius:4px;transition:all .2s;" onmouseover="this.style.color='var(--c4)';this.style.borderColor='var(--c4)'" onmouseout="this.style.color='var(--muted)';this.style.borderColor='var(--border)'">GitHub →</a></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── 03 CP ── -->
+<section id="cp">
+  <div class="sec-label">03 · Competitive Programming</div>
+  <h2 class="sec-title">Algorithmic <span style="color:var(--c2)">Excellence</span></h2>
+  <p class="sec-desc">500+ problems across platforms. Strong foundations in complexity analysis, graph theory, DP, and mathematical reasoning under constraints.</p>
+
+  <div class="cp-hero-box reveal">
+    <div>
+      <h3 style="font-family:var(--display);font-size:1.6rem;font-weight:800;margin-bottom:12px;">LeetCode Top ~20% Globally</h3>
+      <p style="color:var(--muted);font-size:.95rem;line-height:1.7;">Consistent problem solver across LeetCode, Codeforces, and CodeChef. Topics: dynamic programming, graph algorithms, greedy methods, segment trees, binary search, and combinatorics. Strong mathematical core from <strong style="color:var(--text)">98 percentile JEE Mains 2023</strong>.</p>
+    </div>
+    <div>
+      <div class="cp-big">1550</div>
+      <div class="cp-big-label">LeetCode Rating</div>
+    </div>
+  </div>
+
+  <div class="cp-platforms reveal">
+    <div class="cp-plat" style="border-color:rgba(255,217,61,.2)">
+      <div class="cp-plat-name">LeetCode</div>
+      <div class="cp-plat-stat" style="color:var(--c2)">1550</div>
+      <div class="cp-plat-sub">Top ~20% Globally</div>
+    </div>
+    <div class="cp-plat" style="border-color:rgba(107,203,119,.2)">
+      <div class="cp-plat-name">Problems Solved</div>
+      <div class="cp-plat-stat" style="color:var(--c3)">500+</div>
+      <div class="cp-plat-sub">LeetCode · CF · CodeChef</div>
+    </div>
+    <div class="cp-plat" style="border-color:rgba(77,150,255,.2)">
+      <div class="cp-plat-name">JEE Mains 2023</div>
+      <div class="cp-plat-stat" style="color:var(--c4)">98%ile</div>
+      <div class="cp-plat-sub">National Engineering Entrance</div>
+    </div>
+  </div>
+
+  <div class="cp-tags reveal">
+    <span class="cp-tag">Dynamic Programming</span>
+    <span class="cp-tag">Graph Algorithms</span>
+    <span class="cp-tag">Greedy</span>
+    <span class="cp-tag">Segment Trees</span>
+    <span class="cp-tag">Binary Search</span>
+    <span class="cp-tag">Combinatorics</span>
+    <span class="cp-tag">BFS / DFS</span>
+    <span class="cp-tag">Two Pointers</span>
+    <span class="cp-tag">Sliding Window</span>
+    <span class="cp-tag">Math & Number Theory</span>
+    <span class="cp-tag">Bit Manipulation</span>
+    <span class="cp-tag">Divide & Conquer</span>
+  </div>
+</section>
+
+<!-- ── 04 SKILLS ── -->
+<section id="skills" style="background:linear-gradient(180deg,var(--bg),#0d0d16);">
+  <div class="sec-label">04 · Technical Skills</div>
+  <h2 class="sec-title">Tech <span style="color:var(--c5)">Stack</span></h2>
+  <p class="sec-desc">Languages, frameworks, and tools across ML, systems, and web development.</p>
+
+  <div class="skills-wrap reveal">
+    <div class="skill-group">
+      <div class="skill-group-title"><span class="sg-dot" style="background:var(--c4)"></span><span style="color:var(--c4)">ML / AI</span></div>
+      <div class="skill-row"><span class="skill-name">Python</span><div class="bar-wrap"><div class="bar" data-w="80" style="background:var(--c4)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">PyTorch</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c4)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">TensorFlow/Keras</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c4)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">OpenCV</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c4)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">NumPy / Pandas</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c4)"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><span class="sg-dot" style="background:var(--c3)"></span><span style="color:var(--c3)">Full Stack</span></div>
+      <div class="skill-row"><span class="skill-name">React.js</span><div class="bar-wrap"><div class="bar" data-w="60" style="background:var(--c3)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Node.js / Express</span><div class="bar-wrap"><div class="bar" data-w="60" style="background:var(--c3)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Flask</span><div class="bar-wrap"><div class="bar" data-w="60" style="background:var(--c3)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">MongoDB / SQL</span><div class="bar-wrap"><div class="bar" data-w="60" style="background:var(--c3)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">REST APIs / JWT</span><div class="bar-wrap"><div class="bar" data-w="60" style="background:var(--c3)"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title"><span class="sg-dot" style="background:var(--c2)"></span><span style="color:var(--c2)">Systems & CP</span></div>
+      <div class="skill-row"><span class="skill-name">C++</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c2)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">CUDA</span><div class="bar-wrap"><div class="bar" data-w="60" style="background:var(--c2)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">OpenMP / MPI</span><div class="bar-wrap"><div class="bar" data-w="50" style="background:var(--c2)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Linux / Bash</span><div class="bar-wrap"><div class="bar" data-w="60" style="background:var(--c2)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Git / GitHub</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c2)"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── 05 EDUCATION ── -->
+<section id="edu">
+  <div class="sec-label">05 · Education</div>
+  <h2 class="sec-title">Academic <span style="color:var(--c3)">Background</span></h2>
+  <p class="sec-desc">Strong theoretical foundations alongside practical engineering.</p>
+  <div class="edu-box reveal">
+    <div>
+      <div class="edu-cgpa">8.22<sub>/10</sub></div>
+      <div style="font-family:var(--mono);font-size:.65rem;color:var(--muted);letter-spacing:.1em;margin-top:4px;">CGPA</div>
+    </div>
+    <div class="edu-info">
+      <h3>B.Tech in Computer Science & Engineering</h3>
+      <div class="edu-inst">Indian Institute of Information Technology, Design & Manufacturing, Kurnool</div>
+      <p>2023 – Present · Branch Change to CSE (2024) based on top academic performance — ranked among best in cohort. Consistent Academic Rank Holder throughout undergraduate studies.</p>
+      <div class="pills" style="margin-top:16px;">
+        <span class="pill">Machine Learning</span><span class="pill">Computer Vision</span><span class="pill">Deep Learning</span>
+        <span class="pill">HPC</span><span class="pill">Operating Systems</span><span class="pill">Computer Networks</span>
+        <span class="pill">DSA</span><span class="pill">Data Mining</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="contact-box reveal">
+    <div style="font-size:2.5rem;margin-bottom:14px;">👋</div>
+    <h2>Let's Build Something</h2>
+    <p>Open to internships in ML/AI, Full Stack, and Data Engineering.<br>Currently interviewing with LSEG, Swiggy, and Feeding Trends.</p>
+    <div class="c-links">
+      <a href="mailto:yashrajsingh4747@gmail.com" class="c-link" style="--hc:var(--c1)">✉ Email</a>
+      <a href="https://www.linkedin.com/in/yashraj-singh-072357277/" target="_blank" class="c-link" style="--hc:var(--c4)">in LinkedIn</a>
+      <a href="https://github.com/yrshr4747" target="_blank" class="c-link" style="--hc:var(--c2)">⌥ GitHub</a>
+      <a href="tel:+919793960201" class="c-link" style="--hc:var(--c3)">📞 +91 97939 60201</a>
+    </div>
+  </div>
+</section>
+
+<footer>Built with ♥ by Yashraj Singh · IIITDM Kurnool · 2026</footer>
+
+<script>
+// Custom cursor
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+(function tick(){
+  cur.style.left=mx+'px';cur.style.top=my+'px';
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(tick);
+})();
+document.querySelectorAll('a,button,.card,.cp-plat').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='46px';ring.style.height='46px';});
+  el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='32px';ring.style.height='32px';});
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80);});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+
+// Skill bars
+const barObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bar').forEach(b=>{
+        setTimeout(()=>{b.style.width=b.dataset.w+'%';},200);
+      });
+      barObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.skill-group').forEach(g=>barObs.observe(g));
+</script>
+</body>
+</html>
