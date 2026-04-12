@@ -15,12 +15,9 @@
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{scroll-behavior:smooth;}
 body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;cursor:none;}
-
 #cur{width:10px;height:10px;background:var(--c2);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .15s,height .15s;}
 #cur-ring{width:32px;height:32px;border:1px solid rgba(255,217,61,.35);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .3s,height .3s;}
-
 body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.05'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.3;}
-
 nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:flex;justify-content:space-between;align-items:center;background:rgba(10,10,15,.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
 .nav-logo{font-family:var(--mono);font-size:.85rem;color:var(--c2);letter-spacing:.06em;}
 .nav-links{display:flex;gap:28px;list-style:none;}
@@ -29,7 +26,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:fl
 .nav-links a:hover{color:var(--c2);}
 .nav-links a:hover::after{width:100%;}
 
-#hero{min-height:100vh;display:flex;align-items:center;padding:100px 48px 80px;position:relative;overflow:hidden;}
+/* HERO — CENTERED FIX */
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 48px 80px;position:relative;overflow:hidden;}
 .hero-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(77,150,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(77,150,255,.025) 1px,transparent 1px);background-size:64px 64px;}
 .orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.13;animation:flt 10s ease-in-out infinite;}
 .o1{width:500px;height:500px;background:var(--c4);top:-150px;right:5%;animation-delay:0s;}
@@ -37,8 +35,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:fl
 .o3{width:250px;height:250px;background:var(--c1);top:50%;right:25%;animation-delay:6s;}
 .o4{width:180px;height:180px;background:var(--c3);top:20%;left:20%;animation-delay:1.5s;}
 @keyframes flt{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-40px) scale(1.08);}}
-
-.hero-content{position:relative;z-index:2;max-width:860px;}
+.hero-content{position:relative;z-index:2;max-width:860px;margin:0 auto;}
 .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(107,203,119,.08);border:1px solid rgba(107,203,119,.25);border-radius:100px;padding:6px 16px;font-family:var(--mono);font-size:.7rem;color:var(--c3);margin-bottom:32px;animation:fadeUp .8s ease both;}
 .hero-badge::before{content:'';width:6px;height:6px;background:var(--c3);border-radius:50%;animation:blink 2s ease infinite;}
 @keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
@@ -46,14 +43,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 48px;display:fl
 .hero-name .l1{color:var(--text);}
 .hero-name .l2{background:linear-gradient(135deg,var(--c2) 0%,var(--c6) 40%,var(--c1) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .hero-sub{font-family:var(--mono);font-size:.82rem;color:var(--c4);letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px;animation:fadeUp .8s .15s ease both;}
-.hero-desc{font-size:1.08rem;color:var(--muted);line-height:1.75;max-width:540px;margin-bottom:40px;animation:fadeUp .8s .2s ease both;}
+.hero-desc{font-size:1.08rem;color:var(--muted);line-height:1.75;max-width:540px;margin:0 auto 40px;animation:fadeUp .8s .2s ease both;}
 .hero-desc strong{color:var(--text);font-weight:500;}
-.hero-stats{display:flex;gap:0;margin-bottom:40px;animation:fadeUp .8s .25s ease both;border:1px solid var(--border);border-radius:12px;overflow:hidden;width:fit-content;}
+.hero-stats{display:inline-flex;gap:0;margin-bottom:40px;animation:fadeUp .8s .25s ease both;border:1px solid var(--border);border-radius:12px;overflow:hidden;}
 .hs{padding:18px 28px;text-align:center;border-right:1px solid var(--border);}
 .hs:last-child{border-right:none;}
 .hs-num{font-family:var(--mono);font-size:1.5rem;font-weight:700;display:block;line-height:1;}
 .hs-label{font-size:.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin-top:4px;display:block;}
-.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;animation:fadeUp .8s .3s ease both;}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;animation:fadeUp .8s .3s ease both;}
 .btn-p{display:inline-flex;align-items:center;gap:8px;background:var(--c2);color:#0a0a0f;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:13px 26px;border-radius:6px;text-decoration:none;letter-spacing:.05em;transition:transform .2s,box-shadow .2s;}
 .btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(255,217,61,.35);}
 .btn-g{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text);font-family:var(--mono);font-size:.78rem;padding:12px 26px;border-radius:6px;border:1px solid var(--border);text-decoration:none;letter-spacing:.05em;transition:all .2s;}
@@ -65,8 +62,6 @@ section{padding:100px 48px;position:relative;z-index:2;}
 .sec-label::before{content:'//';color:var(--muted);}
 .sec-title{font-family:var(--display);font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:14px;line-height:1.1;}
 .sec-desc{font-size:.975rem;color:var(--muted);max-width:500px;line-height:1.7;margin-bottom:52px;}
-
-/* About */
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start;}
 @media(max-width:760px){.about-grid{grid-template-columns:1fr;}}
 .about-text{font-size:.975rem;color:var(--muted);line-height:1.85;}
@@ -78,8 +73,6 @@ section{padding:100px 48px;position:relative;z-index:2;}
 .ah-icon{font-size:1.4rem;flex-shrink:0;}
 .ah-label{font-family:var(--mono);font-size:.68rem;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
 .ah-val{font-family:var(--display);font-size:1rem;font-weight:700;margin-top:2px;}
-
-/* Cards */
 .card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:20px;}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s;}
 .card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--card-accent,rgba(77,150,255,.05)),transparent);opacity:0;transition:opacity .3s;}
@@ -94,8 +87,6 @@ section{padding:100px 48px;position:relative;z-index:2;}
 .pill{font-family:var(--mono);font-size:.63rem;padding:3px 10px;border-radius:4px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);}
 .card-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:.7rem;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:5px 14px;border-radius:4px;transition:all .2s;margin-top:16px;}
 .card-link:hover{color:var(--lc,var(--c2));border-color:var(--lc,var(--c2));}
-
-/* CP */
 .cp-hero-box{background:linear-gradient(135deg,rgba(255,217,61,.06),rgba(255,154,60,.06));border:1px solid rgba(255,217,61,.15);border-radius:20px;padding:44px;margin-bottom:32px;display:grid;grid-template-columns:1fr auto;gap:40px;align-items:center;}
 @media(max-width:700px){.cp-hero-box{grid-template-columns:1fr;}}
 .cp-big{font-family:var(--mono);font-size:5rem;font-weight:700;background:linear-gradient(135deg,var(--c2),var(--c6));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;text-align:center;}
@@ -110,8 +101,6 @@ section{padding:100px 48px;position:relative;z-index:2;}
 .cp-tags{display:flex;flex-wrap:wrap;gap:8px;}
 .cp-tag{font-family:var(--mono);font-size:.68rem;padding:6px 14px;border-radius:6px;border:1px solid var(--border);color:var(--muted);transition:all .2s;cursor:default;}
 .cp-tag:hover{color:var(--c2);border-color:var(--c2);}
-
-/* Skills */
 .skills-wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;}
 .skill-group{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:24px;}
 .skill-group-title{font-family:var(--mono);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px;display:flex;align-items:center;gap:8px;}
@@ -121,8 +110,6 @@ section{padding:100px 48px;position:relative;z-index:2;}
 .skill-name{font-size:.84rem;}
 .bar-wrap{width:90px;height:4px;background:var(--surface2);border-radius:2px;overflow:hidden;}
 .bar{height:100%;border-radius:2px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1);}
-
-/* Education */
 .edu-box{background:linear-gradient(135deg,rgba(107,203,119,.06),rgba(77,150,255,.06));border:1px solid rgba(107,203,119,.15);border-radius:20px;padding:40px;display:flex;gap:44px;align-items:flex-start;}
 @media(max-width:700px){.edu-box{flex-direction:column;gap:24px;}}
 .edu-cgpa{font-family:var(--mono);font-size:3.5rem;font-weight:700;color:var(--c3);line-height:1;white-space:nowrap;}
@@ -130,8 +117,6 @@ section{padding:100px 48px;position:relative;z-index:2;}
 .edu-info h3{font-family:var(--display);font-size:1.35rem;font-weight:800;margin-bottom:6px;}
 .edu-inst{color:var(--c4);font-size:.85rem;font-family:var(--mono);margin-bottom:12px;}
 .edu-info p{color:var(--muted);font-size:.875rem;line-height:1.65;}
-
-/* Contact */
 #contact{text-align:center;}
 .contact-box{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:64px 48px;max-width:640px;margin:0 auto;position:relative;overflow:hidden;}
 .contact-box::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:var(--c5);border-radius:50%;filter:blur(80px);opacity:.07;}
@@ -141,12 +126,9 @@ section{padding:100px 48px;position:relative;z-index:2;}
 .c-links{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
 .c-link{display:inline-flex;align-items:center;gap:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-family:var(--mono);font-size:.75rem;padding:12px 20px;border-radius:8px;text-decoration:none;transition:all .2s;letter-spacing:.04em;}
 .c-link:hover{border-color:var(--hc,var(--c4));color:var(--hc,var(--c4));transform:translateY(-2px);}
-
 footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);font-family:var(--mono);font-size:.7rem;color:var(--muted);position:relative;z-index:2;}
-
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease;}
 .reveal.visible{opacity:1;transform:translateY(0);}
-
 @media(max-width:768px){
   nav{padding:16px 20px;}
   .nav-links{gap:16px;}
@@ -157,11 +139,9 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
 </style>
 </head>
 <body>
-
 <div id="cur"></div>
 <div id="cur-ring"></div>
 
-<!-- NAV -->
 <nav>
   <div class="nav-logo">yashraj.dev</div>
   <ul class="nav-links">
@@ -174,7 +154,6 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
   </ul>
 </nav>
 
-<!-- HERO -->
 <section id="hero">
   <div class="hero-bg"></div>
   <div class="orb o1"></div><div class="orb o2"></div>
@@ -204,50 +183,31 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
   </div>
 </section>
 
-<!-- ── 00 ABOUT ── -->
 <section id="about" style="background:linear-gradient(180deg,var(--bg),#0d0d16);">
   <div class="sec-label">00 · About</div>
   <h2 class="sec-title">Who I <span style="color:var(--c5)">Am</span></h2>
   <div class="about-grid reveal">
     <div class="about-text">
       <p>I'm a Computer Science undergrad at <strong>IIITDM Kurnool</strong>, with a branch change to CSE in 2024 based on top academic performance. I work across three areas most people pick just one of — <strong>Computer Vision & ML</strong>, <strong>Systems & HPC</strong>, and <strong>Full-Stack Development</strong>.</p>
-      <p style="margin-top:16px;">In CV/ML, I build from fundamentals — implemented 2D convolution from scratch in NumPy, noise restoration pipelines with automatic noise detection, U-Net segmentation models, and applied transfer learning with MobileNetV2/ResNet. Familiar with <strong>Hugging Face Transformers</strong> and finetuning techniques like LoRA/QLoRA.</p>
-      <p style="margin-top:16px;">In systems, I've done hands-on <strong>CUDA kernel development</strong>, nvprof profiling, OpenMP/MPI parallel programming, and multi-node cluster setup — I care deeply about what happens below the abstraction layer.</p>
-      <p style="margin-top:16px;">I also build production-grade browser automation using <strong>Playwright</strong>, full-stack web systems with real deployment, and solve 500+ competitive programming problems for fun.</p>
+      <p>In CV/ML, I build from fundamentals — implemented 2D convolution from scratch in NumPy, noise restoration pipelines with automatic noise detection, U-Net segmentation models, and applied transfer learning with MobileNetV2/ResNet. Familiar with <strong>Hugging Face Transformers</strong> and finetuning techniques like LoRA/QLoRA.</p>
+      <p>In systems, I've done hands-on <strong>CUDA kernel development</strong>, nvprof profiling, OpenMP/MPI parallel programming, and multi-node cluster setup — I care deeply about what happens below the abstraction layer.</p>
+      <p>I also build production-grade <strong>LLM pipelines</strong> with Groq API, browser automation using Playwright, full-stack web systems, and solve 500+ competitive programming problems for fun.</p>
     </div>
     <div class="about-highlights">
-      <div class="ah">
-        <span class="ah-icon">🎓</span>
-        <div><div class="ah-label">Institution</div><div class="ah-val">IIITDM Kurnool</div></div>
-      </div>
-      <div class="ah">
-        <span class="ah-icon">📅</span>
-        <div><div class="ah-label">Year</div><div class="ah-val">B.Tech CSE · 2023–2027</div></div>
-      </div>
-      <div class="ah">
-        <span class="ah-icon">⭐</span>
-        <div><div class="ah-label">CGPA</div><div class="ah-val">8.22 / 10</div></div>
-      </div>
-      <div class="ah">
-        <span class="ah-icon">🏆</span>
-        <div><div class="ah-label">JEE Mains</div><div class="ah-val">98 Percentile · 2023</div></div>
-      </div>
-      <div class="ah">
-        <span class="ah-icon">🔍</span>
-        <div><div class="ah-label">Open To</div><div class="ah-val">ML · SWE · SDET Internships</div></div>
-      </div>
+      <div class="ah"><span class="ah-icon">🎓</span><div><div class="ah-label">Institution</div><div class="ah-val">IIITDM Kurnool</div></div></div>
+      <div class="ah"><span class="ah-icon">📅</span><div><div class="ah-label">Year</div><div class="ah-val">B.Tech CSE · 2023–2027</div></div></div>
+      <div class="ah"><span class="ah-icon">⭐</span><div><div class="ah-label">CGPA</div><div class="ah-val">8.22 / 10</div></div></div>
+      <div class="ah"><span class="ah-icon">🏆</span><div><div class="ah-label">JEE Mains</div><div class="ah-val">98 Percentile · 2023</div></div></div>
+      <div class="ah"><span class="ah-icon">🔍</span><div><div class="ah-label">Open To</div><div class="ah-val">ML · SWE · SDET Internships</div></div></div>
     </div>
   </div>
 </section>
 
-<!-- ── 01 ML/AI ── -->
 <section id="ml">
   <div class="sec-label">01 · Machine Learning & AI</div>
   <h2 class="sec-title">Deep Learning &amp; <span style="color:var(--c4)">Computer Vision</span></h2>
   <p class="sec-desc">Hands-on research in CNNs, semantic segmentation, transfer learning, GPU optimization, and image processing — built from scratch.</p>
-
   <div class="card-grid">
-
     <div class="card wide reveal" style="--card-accent:rgba(77,150,255,.07);--card-border:rgba(77,150,255,.4)">
       <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;">
         <div style="flex:1;min-width:220px;">
@@ -264,70 +224,87 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
         </div>
       </div>
     </div>
-
     <div class="card reveal" style="--card-accent:rgba(199,125,255,.07);--card-border:rgba(199,125,255,.4)">
       <span class="card-tag" style="--tag-color:var(--c5);--tag-bg:rgba(199,125,255,.1)">Segmentation · U-Net</span>
       <h3>Semantic Segmentation</h3>
-      <p>Dense pixel-level classification with U-Net encoder-decoder architecture. Skip connections for feature map preservation. Evaluated using mIoU and pixel accuracy — directly applicable to dense prediction and document region extraction.</p>
+      <p>Dense pixel-level classification with U-Net encoder-decoder architecture. Skip connections for feature map preservation. Evaluated using mIoU and pixel accuracy.</p>
       <div class="pills"><span class="pill">PyTorch</span><span class="pill">OpenCV</span><span class="pill">U-Net</span><span class="pill">mIoU</span></div>
     </div>
-
     <div class="card reveal" style="--card-accent:rgba(255,154,60,.07);--card-border:rgba(255,154,60,.4)">
       <span class="card-tag" style="--tag-color:var(--c6);--tag-bg:rgba(255,154,60,.1)">Optimization</span>
       <h3>2D Convolution from Scratch</h3>
-      <p>Pure NumPy implementation with zero library calls. Benchmarked naive vs vectorized vs separable decomposition. Separable Gaussian achieved <strong style="color:var(--text)">~2.4× speedup</strong> — directly relevant to real-time video pipelines.</p>
+      <p>Pure NumPy implementation with zero library calls. Benchmarked naive vs vectorized vs separable decomposition. Separable Gaussian achieved <strong style="color:var(--text)">~2.4× speedup</strong>.</p>
       <div class="pills"><span class="pill">NumPy</span><span class="pill">Spatial Filters</span><span class="pill">Benchmarking</span></div>
     </div>
-
     <div class="card reveal" style="--card-accent:rgba(107,203,119,.07);--card-border:rgba(107,203,119,.4)">
       <span class="card-tag" style="--tag-color:var(--c3);--tag-bg:rgba(107,203,119,.1)">Signal Processing</span>
       <h3>Noise Modelling & Auto-Restoration</h3>
-      <p>7 filter implementations from scratch. Rule-based classifier detects dominant noise type (Gaussian, salt, pepper, mixed) from histogram & impulse density — autonomously selects optimal filter. Evaluated using PSNR across 4 noise types.</p>
+      <p>7 filter implementations from scratch. Rule-based classifier detects dominant noise type from histogram & impulse density — autonomously selects optimal filter. Evaluated using PSNR across 4 noise types.</p>
       <div class="pills"><span class="pill">Python</span><span class="pill">NumPy</span><span class="pill">Scikit-image</span><span class="pill">PSNR</span></div>
     </div>
-
     <div class="card reveal" style="--card-accent:rgba(255,107,107,.07);--card-border:rgba(255,107,107,.4)">
       <span class="card-tag" style="--tag-color:var(--c1);--tag-bg:rgba(255,107,107,.1)">Image Analysis</span>
       <h3>Intensity Transforms & Histogram Analysis</h3>
       <p>Gamma correction (γ=0.2–2.5), log transform, image negative. Colour-space-aware ops in RGB/HSV/LAB. Quantitative evaluation via entropy, contrast, and average intensity metrics.</p>
       <div class="pills"><span class="pill">Python</span><span class="pill">OpenCV</span><span class="pill">HSV/LAB</span><span class="pill">Gamma</span></div>
     </div>
-
     <div class="card reveal" style="--card-accent:rgba(77,150,255,.07);--card-border:rgba(77,150,255,.3)">
       <span class="card-tag" style="--tag-color:var(--c4);--tag-bg:rgba(77,150,255,.1)">HPC / GPU</span>
       <h3>CUDA Parallel Optimization</h3>
-      <p>Log-depth tree reduction replacing O(n) sequential scan, shared memory tiled matrix multiplication. Profiled with nvprof — fixed warp divergence, uncoalesced reads, SM underutilization. Multi-node OpenMPI cluster setup from scratch (NFS, GlusterFS).</p>
+      <p>Log-depth tree reduction, shared memory tiled matrix multiplication. Profiled with nvprof — fixed warp divergence, uncoalesced reads, SM underutilization. Multi-node OpenMPI cluster setup (NFS, GlusterFS).</p>
       <div class="pills"><span class="pill">CUDA</span><span class="pill">C++</span><span class="pill">nvprof</span><span class="pill">OpenMP</span><span class="pill">MPI</span></div>
     </div>
-
   </div>
 </section>
 
-<!-- ── 02 FULL STACK + AUTOMATION ── -->
 <section id="fullstack" style="background:linear-gradient(180deg,var(--bg),#0d0d16);">
   <div class="sec-label">02 · Software & Automation Projects</div>
-  <h2 class="sec-title">Full Stack &amp; <span style="color:var(--c3)">Automation</span></h2>
-  <p class="sec-desc">End-to-end systems shipped from idea to production — browser automation, intelligent engines, and clean REST APIs.</p>
-
+  <h2 class="sec-title">AI, Full Stack &amp; <span style="color:var(--c3)">Automation</span></h2>
+  <p class="sec-desc">End-to-end systems shipped from idea to production — LLM pipelines, browser automation, and clean REST APIs.</p>
   <div class="card-grid">
 
-    <!-- Reddit Automation — featured, wide -->
+    <!-- Ticket Classifier — FEATURED NEW -->
+    <div class="card wide reveal" style="--card-accent:rgba(255,217,61,.07);--card-border:rgba(255,217,61,.45)">
+      <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;">
+        <div style="flex:1;min-width:220px;">
+          <span class="card-tag" style="--tag-color:var(--c2);--tag-bg:rgba(255,217,61,.1)">Featured · LLM Pipeline · Live Demo</span>
+          <h3 style="font-size:1.25rem;">Healthcare Support Ticket Classifier</h3>
+          <p>End-to-end <strong style="color:var(--text)">LLM pipeline</strong> using Groq API that classifies healthcare support tickets by category, priority, and sentiment — returning structured JSON with multi-strategy parsing (direct, markdown-fence, regex fallback).</p>
+          <p style="margin-top:10px;">Prompt engineering for reliable structured outputs across 10 categories with a patient-safety priority rubric. Generates an <strong style="color:var(--text)">AI-written executive pattern report</strong> surfacing systemic issues. Flask REST API with live Chart.js dashboard — charts, filters, JSON export.</p>
+          <div class="pills"><span class="pill">Groq API</span><span class="pill">Flask</span><span class="pill">Python</span><span class="pill">LLM</span><span class="pill">Prompt Engineering</span><span class="pill">Chart.js</span><span class="pill">Render</span></div>
+          <div style="display:flex;gap:10px;margin-top:16px;">
+            <a href="https://ticket-classifier-uayk.onrender.com" target="_blank" class="card-link" style="--lc:var(--c2)">🚀 Live Demo →</a>
+            <a href="https://github.com/yrshr4747/ticket-classifier" target="_blank" class="card-link" style="--lc:var(--c2)">GitHub →</a>
+          </div>
+        </div>
+        <div style="background:var(--surface2);border-radius:12px;padding:20px 24px;text-align:center;flex-shrink:0;min-width:120px;">
+          <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--c2)">40</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Tickets</div>
+          <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--c3);margin-top:14px;">10</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Categories</div>
+          <div style="font-family:var(--mono);font-size:1.1rem;font-weight:700;color:var(--c4);margin-top:14px;">LIVE</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Deployed</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reddit Automation -->
     <div class="card wide reveal" style="--card-accent:rgba(107,203,119,.07);--card-border:rgba(107,203,119,.4)">
       <div style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start;">
         <div style="flex:1;min-width:220px;">
           <span class="card-tag" style="--tag-color:var(--c3);--tag-bg:rgba(107,203,119,.1)">Featured · Playwright · v1 + v2</span>
           <h3 style="font-size:1.25rem;">Reddit Automation API</h3>
-          <p>Production-ready REST API using <strong style="color:var(--text)">Playwright</strong> and Flask that automates Reddit account creation, subreddit joining, and post creation — including handling Reddit's 2026 Shreddit UI with Lexical rich text editor via targeted aria-label selectors.</p>
-          <p style="margin-top:10px;">Comprehensive edge case validation across all endpoints (private/banned/non-existent subreddits, CAPTCHA detection, session expiry). Anti-detection: navigator.webdriver override, randomised delays, chunked text input, full browser state persistence via Playwright storage_state. Containerised with Docker, deployed to Render. Iterated to <strong style="color:var(--text)">v2</strong> with improved session management and refactored service isolation.</p>
-          <div class="pills"><span class="pill">Playwright</span><span class="pill">Flask</span><span class="pill">Python</span><span class="pill">Docker</span><span class="pill">REST API</span><span class="pill">Session Management</span><span class="pill">Render</span></div>
+          <p>Production-ready REST API using <strong style="color:var(--text)">Playwright</strong> and Flask automating account creation, subreddit joining, and post creation — including Reddit's 2026 Shreddit UI with Lexical rich text editor handling.</p>
+          <p style="margin-top:10px;">Comprehensive edge case validation (private/banned/non-existent subreddits, CAPTCHA, session expiry). Anti-detection: navigator.webdriver override, randomised delays, chunked text, full browser state persistence. Dockerised, deployed to Render. Iterated to <strong style="color:var(--text)">v2</strong>.</p>
+          <div class="pills"><span class="pill">Playwright</span><span class="pill">Flask</span><span class="pill">Python</span><span class="pill">Docker</span><span class="pill">REST API</span><span class="pill">Render</span></div>
           <div style="display:flex;gap:10px;margin-top:16px;">
             <a href="https://github.com/yrshr4747/reddit-automation" target="_blank" class="card-link" style="--lc:var(--c3)">v1 GitHub →</a>
             <a href="https://github.com/yrshr4747/redit-automation-v2" target="_blank" class="card-link" style="--lc:var(--c3)">v2 GitHub →</a>
           </div>
         </div>
-        <div style="background:var(--surface2);border-radius:12px;padding:20px 24px;text-align:center;flex-shrink:0;min-width:130px;">
+        <div style="background:var(--surface2);border-radius:12px;padding:20px 24px;text-align:center;flex-shrink:0;min-width:120px;">
           <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--c3)">5+</div>
-          <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">API Endpoints</div>
+          <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Endpoints</div>
           <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--c2);margin-top:14px;">v2</div>
           <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Production</div>
           <div style="font-family:var(--mono);font-size:2rem;font-weight:700;color:var(--c4);margin-top:14px;">🐳</div>
@@ -361,12 +338,10 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
   </div>
 </section>
 
-<!-- ── 03 CP ── -->
 <section id="cp">
   <div class="sec-label">03 · Competitive Programming</div>
   <h2 class="sec-title">Algorithmic <span style="color:var(--c2)">Excellence</span></h2>
   <p class="sec-desc">500+ problems across platforms. Strong foundations in complexity analysis, graph theory, DP, and mathematical reasoning under constraints.</p>
-
   <div class="cp-hero-box reveal">
     <div>
       <h3 style="font-family:var(--display);font-size:1.6rem;font-weight:800;margin-bottom:12px;">LeetCode Top ~20% Globally</h3>
@@ -377,7 +352,6 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
       <div class="cp-big-label">LeetCode Rating</div>
     </div>
   </div>
-
   <div class="cp-platforms reveal">
     <div class="cp-plat" style="border-color:rgba(255,217,61,.2)">
       <div class="cp-plat-name">LeetCode</div>
@@ -395,7 +369,6 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
       <div class="cp-plat-sub">National Engineering Entrance</div>
     </div>
   </div>
-
   <div class="cp-tags reveal">
     <span class="cp-tag">Dynamic Programming</span><span class="cp-tag">Graph Algorithms</span>
     <span class="cp-tag">Greedy</span><span class="cp-tag">Segment Trees</span>
@@ -406,20 +379,18 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
   </div>
 </section>
 
-<!-- ── 04 SKILLS ── -->
 <section id="skills" style="background:linear-gradient(180deg,var(--bg),#0d0d16);">
   <div class="sec-label">04 · Technical Skills</div>
   <h2 class="sec-title">Tech <span style="color:var(--c5)">Stack</span></h2>
   <p class="sec-desc">Languages, frameworks, and tools across ML, systems, and web development.</p>
-
   <div class="skills-wrap reveal">
     <div class="skill-group">
-      <div class="skill-group-title"><span class="sg-dot" style="background:var(--c4)"></span><span style="color:var(--c4)">ML / CV</span></div>
+      <div class="skill-group-title"><span class="sg-dot" style="background:var(--c4)"></span><span style="color:var(--c4)">ML / CV / LLM</span></div>
       <div class="skill-row"><span class="skill-name">Python</span><div class="bar-wrap"><div class="bar" data-w="85" style="background:var(--c4)"></div></div></div>
       <div class="skill-row"><span class="skill-name">PyTorch</span><div class="bar-wrap"><div class="bar" data-w="72" style="background:var(--c4)"></div></div></div>
       <div class="skill-row"><span class="skill-name">TensorFlow/Keras</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c4)"></div></div></div>
-      <div class="skill-row"><span class="skill-name">OpenCV</span><div class="bar-wrap"><div class="bar" data-w="72" style="background:var(--c4)"></div></div></div>
-      <div class="skill-row"><span class="skill-name">NumPy / Pandas</span><div class="bar-wrap"><div class="bar" data-w="75" style="background:var(--c4)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Groq / LLM APIs</span><div class="bar-wrap"><div class="bar" data-w="70" style="background:var(--c4)"></div></div></div>
+      <div class="skill-row"><span class="skill-name">OpenCV / NumPy</span><div class="bar-wrap"><div class="bar" data-w="75" style="background:var(--c4)"></div></div></div>
     </div>
     <div class="skill-group">
       <div class="skill-group-title"><span class="sg-dot" style="background:var(--c3)"></span><span style="color:var(--c3)">Full Stack & Automation</span></div>
@@ -440,7 +411,6 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
   </div>
 </section>
 
-<!-- ── 05 EDUCATION ── -->
 <section id="edu">
   <div class="sec-label">05 · Education</div>
   <h2 class="sec-title">Academic <span style="color:var(--c3)">Background</span></h2>
@@ -464,7 +434,6 @@ footer{text-align:center;padding:28px 48px;border-top:1px solid var(--border);fo
   </div>
 </section>
 
-<!-- ── CONTACT ── -->
 <section id="contact">
   <div class="contact-box reveal">
     <div style="font-size:2.5rem;margin-bottom:14px;">👋</div>
@@ -495,18 +464,14 @@ document.querySelectorAll('a,button,.card,.cp-plat,.ah').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cur.style.width='18px';cur.style.height='18px';ring.style.width='46px';ring.style.height='46px';});
   el.addEventListener('mouseleave',()=>{cur.style.width='10px';cur.style.height='10px';ring.style.width='32px';ring.style.height='32px';});
 });
-
 const obs=new IntersectionObserver((entries)=>{
   entries.forEach((e,i)=>{if(e.isIntersecting)setTimeout(()=>e.target.classList.add('visible'),i*80);});
 },{threshold:0.1});
 document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
-
 const barObs=new IntersectionObserver((entries)=>{
   entries.forEach(e=>{
     if(e.isIntersecting){
-      e.target.querySelectorAll('.bar').forEach(b=>{
-        setTimeout(()=>{b.style.width=b.dataset.w+'%';},200);
-      });
+      e.target.querySelectorAll('.bar').forEach(b=>{setTimeout(()=>{b.style.width=b.dataset.w+'%';},200);});
       barObs.unobserve(e.target);
     }
   });
